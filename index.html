@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration form</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+        <form >
+            <h2> Registration Form</h2>
+            <br>
+            <div class="form">
+<div class="form1">
+            <label for="First-name">First Name</label>
+            <input type="text" id="First-name" name="First-name" required>
+</div>
+<div class="form1">
+            
+             <label for="Last-name">Last Name</label>
+             <input type="text" id="Last-name" name="Last-name" required>
+</div>
+<div class="form1">
+            
+              <label for="Nationality">Nationality</label>
+              <input type="text" id="Nationality" name="Nationality" required>
+</div>
+ 
+<div class="form1">
+                   
+             <label for="Gender">Gender</label>
+  <div class="radio-group">
+    <label>
+      <input type="radio" name="gender" value="male"> Male
+    </label>
+    
+    <label>
+      <input type="radio" name="gender" value="female"> Female
+    </label>
+    
+    <label>
+      <input type="radio" name="gender" value="other"> Others
+    </label>
+    </div>
+</div>
+ <div class="form1">
+              <label for="email">Email</label>
+             <input type="email" id="email" name="email" required>
+</div>
+<div class="form1">
+               <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+</div>
+
+<div class="form1">
+            <label for="password"> confirm Password</label>
+            <input type="password" id="confirm password" name=" confirm password" required>
+</div>
+
+
+
+<div>
+        
+            <button type="submit" id="loginbtn">Register</button>
+</div>
+        </form>
+        <p id="error-message"></p>
+
+    <script src="index.js"></script>
+
+     </div>
+</body>
+</html>

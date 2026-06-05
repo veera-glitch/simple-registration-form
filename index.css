@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color:whitesmoke;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+}
+form{
+    margin-left: 25%;
+   margin-right: 25%;
+   border: 22px;
+   padding: 100px;
+  border-radius: 8px;
+    box-shadow: 0px 4px 10px ;
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  font-size:1.5em;
+  
+
+}
+.form1{
+     margin-bottom: 10px;
+     margin-top: 10px;
+    box-shadow: 0.2px 0px 1.5px 0.7px;
+
+}
+
+
+.radio-group{
+    display:flex;
+    flex-direction: column;
+    
+}
+                 
+
+
+button{
+       padding: 12px 20px;
+    font-size: 1em;
+    font-family: inherit;     
+    background-color: #575252;   
+    color: white;
+    border: none;
+}
+#error-message{
+    font-weight: bold;
+}
