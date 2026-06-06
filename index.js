@@ -1,89 +1,100 @@
-
 const form = document.querySelector('form');
 const firstNameInput = document.getElementById('First-name');
 const lastNameInput = document.getElementById('Last-name');
 const nationalityInput = document.getElementById('Nationality');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
-const confirmPasswordInput = document.getElementById(' confirm password'); 
+const confirmPasswordInput = document.getElementById('confirm-password');
 const errorMessageDisplay = document.getElementById('error-message');
-const selectedGender = document.querySelector('input[name="gender"]:checked');
+const dobInput = document.getElementById('Date_of_Birth');
 
- loginform.addEventListener('submit',function(event){ event.preventDefault});
-    
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
 
-   
     const firstName = firstNameInput.value.trim();
     const lastName = lastNameInput.value.trim();
     const nationality = nationalityInput.value.trim();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
-
-    
-  
- let errors = [];
-
+    const dob = dobInput.value.trim();
+    const selectedGender = form.querySelector('input[name="gender"]:checked');
 
     const nameRegex = /^[A-Za-z]+$/;
+
     if (!nameRegex.test(firstName)) {
-        errors.push("First Name must contain only letters.");
+        errorMessageDisplay.textContent = 'Please enter a valid first name.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
     if (!nameRegex.test(lastName)) {
-        errors.push("Last Name must contain only letters.");
+        errorMessageDisplay.textContent = 'Please enter a valid last name.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    
     if (nationality === "") {
-        errors.push("Nationality is required.");
+        errorMessageDisplay.textContent = 'Please enter nationality.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    
     if (!selectedGender) {
-        errors.push("Please select a gender.");
+        errorMessageDisplay.textContent = 'Please select gender.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    // Email must be valid
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        errors.push("Please enter a valid email address.");
+        errorMessageDisplay.textContent = 'Please enter a valid email address.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    //  Password Requirements
     if (password.length < 8) {
-        errors.push("Password must be at least 8 characters long.");
+        errorMessageDisplay.textContent = 'Password must be at least 8 characters long.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
     if (!/[A-Z]/.test(password)) {
-        errors.push("Password must contain at least one uppercase letter.");
+        errorMessageDisplay.textContent = 'Password must contain at least one uppercase letter.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
     if (!/[a-z]/.test(password)) {
-        errors.push("Password must contain at least one lowercase letter.");
+        errorMessageDisplay.textContent = 'Password must contain at least one lowercase letter.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
     if (!/[0-9]/.test(password)) {
-        errors.push("Password must contain at least one number.");
+        errorMessageDisplay.textContent = 'Password must contain at least one number.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-        errors.push("Password must contain at least one special character.");
+        errorMessageDisplay.textContent = 'Password must contain at least one special character.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    
     if (password !== confirmPassword) {
-        errors.push("Passwords do not match.");
+        errorMessageDisplay.textContent = 'Passwords do not match.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
 
-    
-    
-    if (errors.length > 0) {
-        // If there are errors, show the first one (or join them all with breaks)
-        errorMessageDisplay.style.color = "red";
-        errorMessageDisplay.innerHTML = errors.join("<br>");
-        errorMessageDisplay.style.display = "block";
-    } else {
-        
-        errorMessageDisplay.style.color = "green";
-        errorMessageDisplay.innerHTML = "Registration Successful! 🎉";
-        errorMessageDisplay.style.display = "block";
-        
-        
-        
+    if (dob === "") {
+        errorMessageDisplay.textContent = 'Please enter date of birth.';
+        errorMessageDisplay.style.color = 'red';
+        return;
     }
+
+    errorMessageDisplay.style.color = 'green';
+    errorMessageDisplay.textContent = 'Registration Successful! 🎉';
+});

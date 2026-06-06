@@ -3,11 +3,15 @@
     padding: 0;
     box-sizing: border-box;
 }
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-cologr: inherit !important;
+}
 body{
     background-color:whitesmoke;
     align-items: center;
     display: flex;
-    justify-content: center;
+    justify-content:baseline;
 
 }
 form{
@@ -20,12 +24,13 @@ form{
   font-family:Georgia, 'Times New Roman', Times, serif;
   font-size:1.5em;
   
+  
 
 }
 .form1{
      margin-bottom: 10px;
      margin-top: 10px;
-    box-shadow: 0.2px 0px 1.5px 0.7px;
+    
 
 }
 
@@ -42,10 +47,23 @@ button{
        padding: 12px 20px;
     font-size: 1em;
     font-family: inherit;     
-    background-color: #575252;   
+    background-color: #8a60cf;   
     color: white;
     border: none;
-}
+    display: flex;
+    justify-content: center;
+    border-radius: 8px;
+    margin-left: 35%;
+    margin-top:20px}
+
 #error-message{
     font-weight: bold;
 }
+#First-name ,#Last-name,#Nationality,#email,#password,#confirm-password,#Date_of_Birth{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    width:100%;
+    outline: none;
+}
+
